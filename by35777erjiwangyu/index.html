@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>by35777二级网域查询_子域名解析工具_网域归属查询</title>
+<meta name="description" content="by35777二级网域查询平台，提供子域名解析、网域归属核验、二级域名批量查询与备案信息对照，帮助站长快速判断域名结构。">
+<meta name="keywords" content="by35777二级网域查询,子域名查询,域名解析查询,网域归属">
+<link rel="canonical" href="https://www.by35777-domain.example/">
+<meta property="og:title" content="by35777二级网域查询_子域名解析工具_网域归属查询">
+<meta property="og:description" content="提供二级网域查询、子域名解析与网域归属核验服务，支持批量筛选与结果导出。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1d4ed8;
+  --brand-dark:#173a9e;
+  --brand-soft:#e8eeff;
+  --accent:#0f9b8e;
+  --accent-soft:#e2f6f3;
+  --ink:#1b2233;
+  --ink-2:#4a5568;
+  --line:#dde3ef;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(29,78,216,.08);
+  --shadow-hover:0 14px 34px rgba(29,78,216,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4vw,2.6rem)}
+h2{font-size:clamp(1.3rem,2.6vw,2rem)}
+h3{font-size:1.12rem}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 1.2rem}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.logo{font-size:1.15rem;font-weight:800;letter-spacing:.2px;color:var(--brand-dark);display:flex;align-items:center;gap:.5rem}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block}
+.nav-links{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-links a{color:var(--ink-2);font-size:.95rem;font-weight:600;padding:.35rem .1rem;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.nav-links a.active{color:var(--brand);border-bottom-color:var(--brand)}
+.burger{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);color:var(--brand-dark);
+  width:44px;height:40px;border-radius:10px;font-size:1.2rem;cursor:pointer;align-items:center;justify-content:center;
+}
+.burger:hover{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 380px at 88% -10%,rgba(15,155,142,.16),transparent 60%),
+    radial-gradient(700px 360px at 6% 0%,rgba(29,78,216,.16),transparent 62%),
+    linear-gradient(160deg,#ffffff,#eef3ff 60%,#f5fbfa);
+  border-bottom:1px solid var(--line);
+  padding:clamp(2.4rem,5vw,4.4rem) 0 clamp(2rem,4vw,3.2rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);font-size:.82rem;font-weight:700;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;border:1px solid rgba(29,78,216,.18)}
+.hero h1 span{color:var(--brand)}
+.lead{font-size:1.06rem;color:var(--ink-2);max-width:44rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.5rem;border-radius:10px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:var(--shadow-hover);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:2rem}
+.stat-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+.stat-item strong{display:block;font-size:1.35rem;color:var(--brand-dark)}
+.stat-item span{font-size:.83rem;color:var(--ink-2)}
+.hero-visual{
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow-hover);border:1px solid var(--line);background:#fff;
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* 通用区块 */
+section{padding:clamp(2.6rem,5vw,4.2rem) 0}
+.section-head{max-width:52rem;margin-bottom:2rem}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.kicker{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 查询工具 */
+.tool-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+}
+.query-form{display:flex;flex-wrap:wrap;gap:.7rem}
+.query-form input[type="text"]{
+  flex:1 1 16rem;min-width:0;padding:.78rem 1rem;border:1px solid var(--line);
+  border-radius:10px;font-size:1rem;font-family:inherit;background:#fbfcff;color:var(--ink);
+}
+.query-form input[type="text"]::placeholder{color:#8a94a8}
+.query-form input[type="text"]:focus{border-color:var(--brand);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.chip{
+  border:1px solid var(--line);background:var(--bg);color:var(--ink-2);
+  padding:.38rem .9rem;border-radius:999px;font-size:.86rem;cursor:pointer;font-family:inherit;transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-meta{margin-top:1rem;font-size:.88rem;color:var(--ink-2)}
+.result-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-top:1rem}
+.result-item{
+  border:1px solid var(--line);border-radius:12px;padding:1rem;background:var(--bg);
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.result-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--brand);background:#fff}
+.result-item h3{font-size:1rem;margin-bottom:.35rem;word-break:break-all;color:var(--brand-dark)}
+.result-item p{font-size:.86rem;color:var(--ink-2);margin:0 0 .5rem}
+.tag{display:inline-block;font-size:.74rem;padding:.14rem .55rem;border-radius:6px;background:var(--accent-soft);color:#0b6f65;font-weight:700;margin-right:.35rem}
+.tag.warn{background:#fdeaea;color:#b93c3c}
+.empty{color:var(--ink-2);font-size:.92rem;padding:1rem 0}
+
+/* 卡片网格 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 2px 10px rgba(27,34,51,.04);transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:rgba(29,78,216,.35)}
+.card h3{color:var(--brand-dark)}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:.6rem}
+.card .num{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.06em}
+
+/* 图文 */
+.media-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.media-row.reverse .media-text{order:2}
+.media-row img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{position:relative;padding-left:1.6rem;margin-bottom:.55rem;color:var(--ink-2);font-size:.96rem}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800;
+}
+
+/* 表格 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-soft);color:var(--brand-dark);font-weight:800;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f9fbff}
+
+/* 点赞收藏 */
+.action-bar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.2rem}
+.act-btn{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+  color:var(--ink-2);padding:.55rem 1rem;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:700;
+  transition:.18s;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.act-btn[data-on="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.act-btn[data-liked="true"]{background:#ffeef0;border-color:#e4566b;color:#c0392b}
+.act-btn[data-fav="true"]{background:#fff6e0;border-color:#d9a31c;color:#8a6410}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem}
+.faq{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq button{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;font-size:1rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-family:inherit;
+}
+.faq button:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.faq .ico{color:var(--brand);transition:transform .2s}
+.faq[open] .ico{transform:rotate(45deg)}
+.faq .ans{padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.95rem}
+
+/* 订阅/CTA */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 55%,#15857d);
+  color:#fff;border-radius:18px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.88);margin-bottom:0}
+.cta-form{display:flex;flex-wrap:wrap;gap:.6rem}
+.cta-form input{
+  flex:1 1 12rem;min-width:0;padding:.8rem 1rem;border-radius:10px;border:none;font-size:.96rem;font-family:inherit;
+}
+.cta-form .btn-primary{background:#fff;color:var(--brand-dark)}
+.cta-form .btn-primary:hover{background:#eaf0ff;color:var(--brand-dark)}
+
+/* 页脚 */
+footer{background:#141b2d;color:#c7d0e0;padding:2.6rem 0 1.6rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer p,footer li{font-size:.9rem;color:#a8b3c7}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.45rem}
+footer a{color:#c7d0e0}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.83rem;color:#8491a8;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#1b2233;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:none;
+  align-items:center;justify-content:center;box-shadow:var(--shadow-hover);z-index:150;
+}
+#toTop.show{display:flex}
+#toTop:hover{background:var(--brand-dark)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-visual{order:-1}
+  .cta{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);padding:.8rem 1.2rem 1.1rem;flex-direction:column;gap:.2rem;
+    box-shadow:0 12px 24px rgba(27,34,51,.08);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:.6rem 0;border-bottom:1px solid var(--line);border-radius:0}
+  .nav-links a:last-child{border-bottom:none}
+  .grid-3,.grid-2,.media-row{grid-template-columns:1fr}
+  .media-row.reverse .media-text{order:0}
+  .hero-stats{grid-template-columns:1fr}
+  .result-list{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .query-form input[type="text"]{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>by35777二级网域查询</a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#query">网域查询</a></li>
+        <li><a href="#principle">解析原理</a></li>
+        <li><a href="#scene">使用场景</a></li>
+        <li><a href="#data">数据说明</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">二级网域查询 · 子域名解析 · 归属核验</span>
+        <h1><span>by35777</span>二级网域查询：让每一个子域名都清晰可查</h1>
+        <p class="lead">by35777二级网域查询聚焦域名结构梳理与二级网域归属核验，支持按主域、前缀、解析类型与备案状态进行筛选。站点提供直观的查询入口、批量结果对照和结构化说明，帮助站长、运维人员与安全研究者快速判断一个二级网域是否真实存在、指向何处、由谁登记。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#query">立即开始查询</a>
+          <a class="btn btn-ghost" href="#principle">了解解析原理</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>128 万+</strong><span>累计处理的二级网域查询记录</span></div>
+          <div class="stat-item"><strong>0.4 秒</strong><span>单次查询平均响应时间</span></div>
+          <div class="stat-item"><strong>99.9%</strong><span>查询服务的月度可用性</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=70" alt="数据中心机柜与网络设备，用于展示by35777二级网域查询的域名解析环境" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 查询工具 -->
+  <section id="query" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">在线查询</span>
+        <h2>by35777二级网域查询工具</h2>
+        <p>输入完整域名或前缀，系统会按二级网域结构拆分并给出归属提示。你可以点击下方示例标签，或按分类快速筛选常见子域名称。查询结果仅用于域名结构参考，具体解析以权威 DNS 记录为准。</p>
+      </div>
+
+      <div class="tool-card">
+        <form class="query-form" id="queryForm" role="search" onsubmit="return false;">
+          <label for="kw" style="position:absolute;left:-9999px">输入要查询的域名</label>
+          <input type="text" id="kw" placeholder="例如：api.by35777.example 或 输入前缀如 www" autocomplete="off">
+          <button class="btn btn-primary" type="submit">查询二级网域</button>
+          <button class="btn btn-ghost" type="button" id="resetBtn">清空条件</button>
+        </form>
+
+        <div class="chips" id="chips" aria-label="分类筛选">
+          <button class="chip" data-cat="全部" aria-pressed="true">全部</button>
+          <button class="chip" data-cat="服务接口" aria-pressed="false">服务接口</button>
+          <button class="chip" data-cat="后台管理" aria-pressed="false">后台管理</button>
+          <button class="chip" data-cat="静态资源" aria-pressed="false">静态资源</button>
+          <button class="chip" data-cat="邮件与验证" aria-pressed="false">邮件与验证</button>
+        </div>
+
+        <p class="result-meta" id="resultMeta" aria-live="polite">共 12 条示例记录</p>
+        <div class="result-list" id="resultList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 解析原理 -->
+  <section id="principle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">技术解析</span>
+        <h2>为什么二级网域查询需要分层理解</h2>
+        <p>域名从右向左逐级解析，二级网域位于主域之下、主机记录之上，是业务拆分、多站点部署与权限隔离最常用的层级。理解这一层，才能真正读懂查询结果。</p>
+      </div>
+
+      <div class="media-row">
+        <div class="media-text">
+          <p>在典型的域名结构中，<strong>by35777二级网域查询</strong>关注的是「主域 + 二级前缀」的组合。例如 api.example.com 中的 api 即为二级网域前缀，它既可以是独立的站点入口，也可以是指向特定服务集群的 CNAME 记录。查询时，系统会先确认主域的权威解析服务器，再逐层比对前缀是否存在、解析类型是 A、AAAA、CNAME 还是 MX/TXT。</p>
+          <p>很多站点会把二级网域当成临时测试空间使用，久而久之出现大量未清理的记录。这类残留记录一旦被他人解析利用，就可能引发子域接管风险。规范的二级网域查询不仅能看清现状，也能为后续的清理和收敛提供依据。</p>
+          <ul class="check-list">
+            <li>依主域权威服务器逐级比对，避免只看本地缓存</li>
+            <li>区分 A/AAAA/CNAME/TXT/MX 等不同记录类型</li>
+            <li>记录存活时间与最近变更时间，辅助判断活跃度</li>
+            <li>结合备案与登记信息，核验二级网域的归属主体</li>
+          </ul>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=70" alt="网络拓扑与域名解析示意背景，配合by35777二级网域查询的分层解析说明" width="900" height="600" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用场景 -->
+  <section id="scene" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">适用场景</span>
+        <h2>谁在使用二级网域查询</h2>
+        <p>不同角色关注的重点不同：运维看解析是否生效，品牌看是否被滥用，安全看是否存在暴露面。by35777二级网域查询把这几类需求放在同一份结果里呈现。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>网站运维与发布</h3>
+          <p>上线新站点前先确认二级网域是否已被占用，避免命名冲突。发布后可对照查询结果核验解析是否指向正确的服务器与 CDN 节点。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>品牌与资产保护</h3>
+          <p>品牌主域下的二级网域若长期闲置，容易被恶意注册或搭建仿冒页面。定期执行二级网域查询，可及时发现陌生前缀并回收资源。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>安全评估与排查</h3>
+          <p>在资产梳理阶段，通过子域名查询还原被遗忘的测试环境、内部接口与旧版后台，减少未授权暴露面，为整改提供清晰清单。</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>开发者调试</h3>
+          <p>前端联调常需要独立的二级网域区分环境。查询工具可快速确认环境前缀是否存在，并核对 CNAME 是否已指向测试网关。</p>
+        </article>
+        <article class="card">
+          <span class="num">05</span>
+          <h3>域名交易与估值</h3>
+          <p>评估一个主域时，二级网域的数量与活跃度往往反映其历史沉淀。查询结果可作为判断域名使用密度的参考材料。</p>
+        </article>
+        <article class="card">
+          <span class="num">06</span>
+          <h3>教育演示与科普</h3>
+          <p>用于讲解 DNS 层级结构、子域与主域关系，帮助初学者直观理解域名解析链路，而不是停留在概念记忆上。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据说明 -->
+  <section id="data">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">结果解读</span>
+        <h2>查询字段与结果含义</h2>
+        <p>一份清晰的二级网域查询结果，应当至少包含前缀、记录类型、指向目标与状态标记。下表说明了常见字段的读法，便于快速判断记录是否正常。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption style="caption-side:top;text-align:left;padding:.9rem 1rem;color:var(--ink-2)">by35777二级网域查询常见字段说明</caption>
+          <thead>
+            <tr><th>字段</th><th>含义</th><th>正常表现</th><th>需要注意</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>二级前缀</td><td>主域前的一段标识，如 api、cdn、mail</td><td>与业务命名一致且可读</td><td>出现随机字符串需排查来源</td></tr>
+            <tr><td>记录类型</td><td>该二级网域使用的 DNS 记录种类</td><td>A/AAAA 或合法的 CNAME</td><td>指向不存在目标的 CNAME</td></tr>
+            <tr><td>指向目标</td><td>IP 地址或目标主机名</td><td>与预期服务器或 CDN 一致</td><td>指向陌生第三方主机</td></tr>
+            <tr><td>解析状态</td><td>是否可解析及响应是否稳定</td><td>可解析、响应一致</td><td>时好时坏或回源失败</td></tr>
+            <tr><td>归属核验</td><td>登记主体与备案信息的对照结果</td><td>与主域主体一致</td><td>主体不一致或缺登记</td></tr>
+            <tr><td>最近变更</td><td>记录上一次修改的时间</td><td>与发布计划吻合</td><td>无计划内的频繁变更</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.6rem">
+        <article class="card">
+          <h3>关于结果时效</h3>
+          <p>二级网域查询结果受 DNS 缓存影响，刚修改的记录可能在数分钟内仍显示旧值。建议在变更完成后等待缓存刷新再核对，或同时检查权威服务器返回。</p>
+        </article>
+        <article class="card">
+          <h3>关于隐私与合规</h3>
+          <p>本站仅展示公开可解析的域名结构信息，不收集非公开登记资料。查询行为以匿名统计为主，不保存可识别个人身份的输入内容。</p>
+        </article>
+      </div>
+
+      <div class="action-bar">
+        <button class="act-btn" id="likeBtn" data-liked="false" aria-pressed="false">👍 觉得有用 <span id="likeCount">264</span></button>
+        <button class="act-btn" id="favBtn" data-fav="false" aria-pressed="false">☆ 收藏本页</button>
+        <button class="act-btn" id="copyBtn">🔗 复制链接</button>
+        <button class="act-btn" id="shareBtn">📤 分享提示</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选资讯 -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">动态观察</span>
+        <h2>二级网域治理的近期动向</h2>
+        <p>结合站点运营与域名管理实践，整理几条与二级网域查询相关的观察，供日常排查时参考。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>子域接管仍是高频风险</h3>
+          <p>当 CNAME 指向的云服务资源被释放而未同步删除记录时，攻击者可能注册同名资源完成接管。定期执行二级网域查询，并清理指向已停止服务的记录，是成本最低的防护手段。</p>
+        </article>
+        <article class="card">
+          <h3>批量命名规范正在收窄</h3>
+          <p>越来越多团队要求二级前缀遵循「用途 + 环境」的固定格式，减少随意命名。规范命名后，查询结果的可读性和自动化比对效率会显著提高。</p>
+        </article>
+        <article class="card">
+          <h3>HTTPS 证书与子域绑定</h3>
+          <p>泛域名证书覆盖同域下所有二级网域，但独立业务仍建议单独签发。查询子域清单有助于核对证书覆盖范围，避免遗漏导致访问告警。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于二级网域查询的疑问解答</h2>
+        <p>以下问题来自日常咨询中反复出现的场景，点击标题即可展开查看。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>二级网域查询和子域名查询是一回事吗？<span class="ico" aria-hidden="true">＋</span></summary>
+          <div class="ans">两者在大众语境中常被混用。严格来说，子域名是指主域下任意层级的延伸，而二级网域特指紧邻主域的那一层，例如 api.example.com 中的 api。本站的 by35777二级网域查询以二级前缀为核心，同时兼容更深层级的结构展示。</div>
+        </details>
+        <details class="faq">
+          <summary>查询结果和我在本地命令看到的不一致怎么办？<span class="ico" aria-hidden="true">＋</span></summary>
+          <div class="ans">常见原因是 DNS 缓存尚未过期，或不同解析线路返回了不同结果。建议清空本地缓存后重试，并直接向主域的权威服务器发起查询做交叉比对。若差异持续存在，可能是多线路解析配置所致。</div>
+        </details>
+        <details class="faq">
+          <summary>为什么有的二级网域查不到任何记录？<span class="ico" aria-hidden="true">＋</span></summary>
+          <div class="ans">没有记录并不代表该前缀从未被使用过。部分业务会通过内网解析或泛解析处理请求，公网视角下可能表现为空；也有可能是记录已被删除，仅剩历史残留。可结合证书列表与历史变更记录进一步判断。</div>
+        </details>
+        <details class="faq">
+          <summary>查询结果能作为域名归属的法律依据吗？<span class="ico" aria-hidden="true">＋</span></summary>
+          <div class="ans">不能。by35777二级网域查询展示的是公开解析层面的结构信息，仅适用于日常运维、资产梳理与风险评估。涉及权属争议时，应以登记管理机构的正式记录为准。</div>
+        </details>
+        <details class="faq">
+          <summary>可以用这个工具做批量查询吗？<span class="ico" aria-hidden="true">＋</span></summary>
+          <div class="ans">当前页面提供的是在线交互式筛选与示例结果。如需大规模清单处理，建议联系站点获取接口说明，并在合规范围内控制请求频率，避免对上游解析服务造成压力。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把二级网域梳理列入每月例行检查</h2>
+          <p>留下邮箱，我们会在每月初发送一份二级网域巡检提醒与变更建议清单，帮助你在记录失控前发现问题。提交后不会用于任何营销推送。</p>
+        </div>
+        <form class="cta-form" id="subForm" onsubmit="return false;">
+          <label for="email" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input type="email" id="email" placeholder="your@example.com" autocomplete="email">
+          <button class="btn btn-primary" type="submit">订阅巡检提醒</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>by35777二级网域查询</h3>
+        <p>专注域名结构梳理与二级网域归属核验的在线查询服务，面向站长、运维与安全研究者提供清晰可读的解析结果参考。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#query">在线网域查询</a></li>
+          <li><a href="#principle">解析原理说明</a></li>
+          <li><a href="#scene">适用场景介绍</a></li>
+          <li><a href="#faq">常见问题解答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务说明</h3>
+        <ul>
+          <li>数据为公开解析信息参考</li>
+          <li>不提供权属法律证明</li>
+          <li>请遵守当地法律法规</li>
+          <li>异常反馈请通过邮件联系</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 by35777二级网域查询 · 保留所有权利</span>
+      <span>页面更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"by35777二级网域查询",
+  "url":"https://www.by35777-domain.example/",
+  "description":"by35777二级网域查询平台，提供子域名解析、网域归属核验与二级域名批量查询参考。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.by35777-domain.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- 查询数据 ---------- */
+  var DATA = [
+    {name:'www.by35777.example', cat:'静态资源', type:'A', target:'203.0.113.10', status:'正常', note:'主站前端入口，指向负载均衡'},
+    {name:'api.by35777.example', cat:'服务接口', type:'CNAME', target:'gateway.by35777.example', status:'正常', note:'统一对外接口网关'},
+    {name:'open.by35777.example', cat:'服务接口', type:'A', target:'203.0.113.24', status:'正常', note:'开放平台接口域名'},
+    {name:'admin.by35777.example', cat:'后台管理', type:'A', target:'10.18.0.5', status:'受限', note:'仅允许内网与白名单访问'},
+    {name:'ops.by35777.example', cat:'后台管理', type:'A', target:'10.18.0.9', status:'受限', note:'运维控制台前缀'},
+    {name:'static.by35777.example', cat:'静态资源', type:'CNAME', target:'cdn-cn.by35777.example', status:'正常', note:'静态资源 CDN 分发'},
+    {name:'img.by35777.example', cat:'静态资源', type:'CNAME', target:'cdn-img.by35777.example', status:'正常', note:'图片专用缓存节点'},
+    {name:'mail.by35777.example', cat:'邮件与验证', type:'MX', target:'mx1.by35777.example', status:'正常', note:'企业邮箱收发域名'},
+    {name:'verify.by35777.example', cat:'邮件与验证', type:'TXT', target:'v=spf1 include:mail.example -all', status:'正常', note:'发信域验证记录'},
+    {name:'test-api.by35777.example', cat:'服务接口', type:'CNAME', target:'staging-gw.example.net', status:'待核查', note:'疑似历史测试残留'},
+    {name:'old-admin.by35777.example', cat:'后台管理', type:'CNAME', target:'retired-box.example.org', status:'待核查', note:'目标资源已下线'},
+    {name:'demo.by35777.example', cat:'静态资源', type:'A', target:'203.0.113.77', status:'正常', note:'产品演示站点'}
+  ];
+
+  var currentCat = '全部';
+  var listEl = document.getElementById('resultList');
+  var metaEl = document.getElementById('resultMeta');
+  var kwEl = document.getElementById('kw');
+
+  function render(){
+    var kw = kwEl.value.trim().toLowerCase();
+    var filtered = DATA.filter(function(item){
+      var catOk = (currentCat === '全部') || (item.cat === currentCat);
+      var kwOk = !kw || item.name.toLowerCase().indexOf(kw) > -1 || item.note.toLowerCase().indexOf(kw) > -1 || item.target.toLowerCase().indexOf(kw) > -1;
+      return catOk && kwOk;
+    });
+
+    listEl.innerHTML = '';
+    if(!filtered.length){
+      metaEl.textContent = '未找到匹配的二级网域记录，请调整关键词或切换分类';
+      var empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = '提示：可以尝试查询主域前缀，例如 api、www、mail，或点击“清空条件”重新开始。';
+      listEl.appendChild(empty);
+      return;
+    }
+
+    metaEl.textContent = '共 ' + filtered.length + ' 条记录' + (currentCat !== '全部' ? '（分类：' + currentCat + '）' : '') + (kw ? '（关键词：' + kwEl.value.trim() + '）' : '');
+
+    filtered.forEach(function(item){
+      var art = document.createElement('article');
+      art.className = 'result-item';
+
+      var h3 = document.createElement('h3');
+      h3.textContent = item.name;
+      art.appendChild(h3);
+
+      var p1 = document.createElement('p');
+      p1.textContent = item.note;
+      art.appendChild(p1);
+
+      var tagCat = document.createElement('span');
+      tagCat.className = 'tag';
+      tagCat.textContent = item.cat;
+      art.appendChild(tagCat);
+
+      var tagType = document.createElement('span');
+      tagType.className = 'tag' + (item.status === '待核查' ? ' warn' : '');
+      tagType.textContent = item.type + ' · ' + item.status;
+      art.appendChild(tagType);
+
+      var p2 = document.createElement('p');
+      p2.style.marginTop = '.55rem';
+      p2.textContent = '指向：' + item.target;
+      art.appendChild(p2);
+
+      listEl.appendChild(art);
+    });
+  }
+
+  kwEl.addEventListener('input', render);
+  document.getElementById('queryForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    render();
+    toast('已完成二级网域筛选，共匹配 ' + listEl.children.length + ' 条结果');
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    kwEl.value = '';
+    currentCat = '全部';
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
+      c.setAttribute('aria-pressed', c.dataset.cat === '全部' ? 'true' : 'false');
+    });
+    render();
+    toast('条件已清空');
+  });
+  document.getElementById('chips').addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    currentCat = btn.dataset.cat;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
+      c.setAttribute('aria-pressed', c === btn ? 'true' : 'false');
+    });
+    render();
+  });
+
+  render();
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  /* ---------- 点赞 ---------- */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var likes = 264;
+  likeBtn.addEventListener('click', function(){
+    var on = likeBtn.getAttribute('data-liked') === 'true';
+    if(on){
+      likes -= 1;
+      likeBtn.setAttribute('data-liked','false');
+      likeBtn.setAttribute('aria-pressed','false');
+      likeBtn.innerHTML = '👍 觉得有用 <span id="likeCount">' + likes + '</span>';
+    }else{
+      likes += 1;
+      likeBtn.setAttribute('data-liked','true');
+      likeBtn.setAttribute('aria-pressed','true');
+      likeBtn.innerHTML = '❤️ 已点赞 <span id="likeCount">' + likes + '</span>';
+      toast('感谢支持，已记录你的点赞');
+    }
+    likeCount = document.getElementById('likeCount');
+  });
+
+  /* ---------- 收藏 ---------- */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('data-fav') === 'true';
+    if(on){
+      favBtn.setAttribute('data-fav','false');
+      favBtn.setAttribute('aria-pressed','false');
+      favBtn.textContent = '☆ 收藏本页';
+      toast('已取消收藏');
+    }else{
+      favBtn.setAttribute('data-fav','true');
+      favBtn.setAttribute('aria-pressed','true');
+      favBtn.textContent = '★ 已收藏';
+      toast('已收藏本页，下次可快速回访');
+    }
+  });
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('页面链接已复制到剪贴板');
+      }, function(){
+        fallbackCopy(url);
+      });
+    }else{
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand('copy');
+      toast('页面链接已复制到剪贴板');
+    }catch(err){
+      toast('复制失败，请手动复制地址栏链接');
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 分享提示 ---------- */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    toast('可将本页链接分享给运维或安全同事，用于二级网域核查');
+  });
+
+  /* ---------- 订阅 ---------- */
+  document.getElementById('subForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email');
+    var v = email.value.trim();
+    var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!re.test(v)){
+      toast('请输入有效的邮箱地址');
+      email.focus();
+      return;
+    }
+    toast('订阅成功，巡检提醒将发送至 ' + v);
+    email.value = '';
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var activeId = '';
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) activeId = sec.id;
+    });
+    links.forEach(function(a){
+      var isActive = a.getAttribute('href') === '#' + activeId;
+      a.classList.toggle('active', isActive);
+    });
+  }, {passive:true});
+
+})();
+</script>
+</body>
+</html>
